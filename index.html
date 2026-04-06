@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сантехник — Профессиональная сантехника</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="top-bar">
+    Официальная гарантия 3 года | Рассрочка 10% +7 980 454-99-88
+</div>
+
+
+<header class="main-header">
+    <div class="header-container">
+        <div class="logo-area">
+            <h1><i class="fas fa-wrench"></i> Сантехник</h1>
+            <p>сантехника, бассейны, оборудование и монтаж</p>
+        </div>
+        <div class="header-actions">
+            <div class="balance-card" id="balanceButton">
+                <i class="fas fa-coins"></i>
+                <span>Баланс:</span>
+                <span class="balance-amount" id="balanceAmount">0</span> ₽
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <button class="cart-btn" id="openCartModalBtn">
+                <i class="fas fa-shopping-cart"></i> Корзина
+                <span class="cart-count" id="cartCounter">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="main-container">
+    <aside class="filters-sidebar">
+        <div class="filter-title">
+            <i class="fas fa-folder-tree"></i> Каталоги
+        </div>
+        <div class="category-list" id="categoriesContainer"></div>
+    </aside>
+
+    <main>
+        <div class="products-header">
+            <h2 id="categoryTitle">Все товары</h2>
+            <span id="productCountSpan"><i class="fas fa-tag"></i> более 35 товаров</span>
+        </div>
+        <div class="product-grid" id="productsGrid"></div>
+    </main>
+</div>
+
+<!-- Модалка корзины -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-shopping-basket"></i> Моя корзина</h2>
+            <button id="closeModalBtn" class="modal-close">&times;</button>
+        </div>
+        <div id="cartItemsList"></div>
+        <div id="cartTotalBlock" class="total-row"></div>
+        <div class="btn-group">
+            <button id="clearCartModalBtn" class="btn-outline"><i class="fas fa-trash-alt"></i> Очистить</button>
+            <button id="checkoutModalBtn" class="btn-primary"><i class="fas fa-credit-card"></i> Оформить заказ</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка оформления заказа -->
+<div id="orderFormModal" class="modal">
+    <div class="modal-content order-modal">
+        <div class="modal-header">
+            <h2><i class="fas fa-clipboard-list"></i> Оформление заказа</h2>
+            <button id="closeOrderModal" class="modal-close">&times;</button>
+        </div>
+        <div class="order-body">
+            <div class="order-summary" id="orderSummary"></div>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> ФИО *</label>
+                    <input type="text" id="fullName" placeholder="Иванов Иван Иванович" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Телефон *</label>
+                        <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" placeholder="ivan@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Адрес доставки *</label>
+                    <input type="text" id="address" placeholder="Город, улица, дом, квартира" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label><i class="fas fa-building"></i> Подъезд</label><input type="text" id="entrance"></div>
+                    <div class="form-group"><label><i class="fas fa-layer-group"></i> Этаж</label><input type="text" id="floor"></div>
+                    <div class="form-group"><label><i class="fas fa-door-open"></i> Квартира</label><input type="text" id="apartment"></div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-comment"></i> Комментарий</label>
+                    <textarea id="comment" rows="2" placeholder="Удобное время доставки..."></textarea>
+                </div>
+                <div class="delivery-options">
+                    <label class="delivery-option"><input type="radio" name="delivery" value="courier" checked> <i class="fas fa-truck"></i> Курьерская доставка</label>
+                    <label class="delivery-option"><input type="radio" name="delivery" value="pickup"> <i class="fas fa-store"></i> Самовывоз</label>
+                </div>
+                <div class="payment-info">
+                    <p><i class="fas fa-wallet"></i> Списание с баланса: <strong id="orderBalanceAmount">0</strong> ₽</p>
+                    <p id="paymentWarning" class="payment-warning"></p>
+                </div>
+                <div class="btn-group-order">
+                    <button type="button" id="cancelOrderBtn" class="btn-outline">Отмена</button>
+                    <button type="submit" id="submitOrderBtn" class="btn-primary">Подтвердить заказ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка пополнения баланса -->
+<div id="depositModal" class="modal">
+    <div class="modal-content deposit-modal">
+        <div class="modal-header">
+            <h2><i class="fas fa-wallet"></i> Пополнение баланса</h2>
+            <button id="closeDepositModal" class="modal-close">&times;</button>
+        </div>
+        <div class="deposit-body">
+            <div class="balance-current">Текущий баланс: <strong id="modalBalanceAmount">0</strong> ₽</div>
+            <div class="deposit-methods-title"><i class="fas fa-credit-card"></i> Способы пополнения</div>
+            <div class="payment-methods">
+                <div class="payment-card" data-method="card"><i class="fab fa-cc-visa"></i><span>Банковская карта</span><small> Visa, Mastercard, МИР</small></div>
+                <div class="payment-card" data-method="sbp"><i class="fas fa-mobile-alt"></i><span>СБП</span><small>    Система быстрых платежей</small></div>
+            </div>
+            <div class="deposit-amount-section">
+                <div class="deposit-title">Сумма пополнения</div>
+                <div class="deposit-buttons" id="depositAmountBtns">
+                    <button class="deposit-amount-btn" data-amount="500">500 ₽</button>
+                    <button class="deposit-amount-btn" data-amount="1000">1 000 ₽</button>
+                    <button class="deposit-amount-btn" data-amount="3000">3 000 ₽</button>
+                    <button class="deposit-amount-btn" data-amount="10000">10 000 ₽</button>
+                    <button class="deposit-amount-btn" data-amount="50000">50 000 ₽</button>
+                </div>
+                <div class="custom-amount">
+                    <input type="number" id="customAmount" placeholder="Своя сумма" min="1">
+                    <button id="customDepositBtn" class="btn-primary">Пополнить</button>
+                </div>
+            </div>
+            <div class="deposit-note"> </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка успешного заказа -->
+<div id="successModal" class="modal">
+    <div class="modal-content success-modal">
+        <div class="modal-header">
+            <h2><i class="fas fa-check-circle"></i> Заказ оформлен!</h2>
+            <button id="closeSuccessModal" class="modal-close">&times;</button>
+        </div>
+        <div id="successContent" class="success-content"></div>
+        <button id="successOkBtn" class="btn-primary" style="width:100%;">Продолжить покупки</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Сантехник — сантехника, бассейны, оборудование</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
